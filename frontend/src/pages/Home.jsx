@@ -206,13 +206,17 @@ const Home = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-6">
+      <section id="testimonials" className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden">
+        {/* 3D decorative elements */}
+        <div className="absolute top-0 left-1/4 w-64 h-64 bg-blue-200 rounded-full blur-3xl opacity-20 animate-float-3d"></div>
+        <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-purple-200 rounded-full blur-3xl opacity-20 animate-float-3d" style={{ animationDelay: '1.5s' }}></div>
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
-            <div className="inline-block bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <div className="inline-block bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 px-5 py-2 rounded-full text-sm font-bold mb-4 shadow-lg border border-blue-200">
               Success Stories
             </div>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 text-3d">
               Hear From Our Graduates
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
@@ -220,36 +224,50 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 perspective-container">
             {testimonials.map((testimonial) => (
               <Card
                 key={testimonial.id}
-                className="p-8 bg-white border-2 border-gray-100 hover:border-blue-200 rounded-2xl transition-all duration-300 hover:shadow-xl"
+                className="p-8 glass-effect border-2 border-white/50 hover:border-blue-200 rounded-3xl transition-all duration-500 shadow-3d hover:shadow-3d-hover transform hover:scale-105 tilt-3d backdrop-blur-xl group"
+                style={{ transformStyle: 'preserve-3d' }}
               >
-                {/* Rating */}
-                <div className="flex gap-1 mb-4">
+                {/* Rating with 3D effect */}
+                <div className="flex gap-1 mb-5">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                    <div key={i} className="relative">
+                      <Star className="w-5 h-5 fill-yellow-400 text-yellow-400 transform transition-all duration-300 group-hover:scale-125 group-hover:rotate-12" style={{ transitionDelay: `${i * 50}ms` }} />
+                    </div>
                   ))}
                 </div>
 
-                {/* Testimonial Text */}
-                <p className="text-gray-700 leading-relaxed mb-6 italic">
-                  "{testimonial.text}"
-                </p>
+                {/* Testimonial Text with depth */}
+                <div className="mb-6 relative">
+                  <p className="text-gray-700 leading-relaxed italic font-medium">
+                    "{testimonial.text}"
+                  </p>
+                  {/* Quote decoration */}
+                  <div className="absolute -top-4 -left-2 text-6xl text-blue-100 font-serif opacity-50">"</div>
+                </div>
 
-                {/* Author */}
-                <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
-                  <img
-                    src={testimonial.image}
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
+                {/* Author with 3D avatar */}
+                <div className="flex items-center gap-4 pt-4 border-t border-gray-200/50">
+                  <div className="relative perspective-container group-hover:scale-110 transition-transform duration-500">
+                    <img
+                      src={testimonial.image}
+                      alt={testimonial.name}
+                      className="w-14 h-14 rounded-full object-cover border-2 border-blue-200 shadow-lg"
+                    />
+                    {/* 3D ring effect */}
+                    <div className="absolute -inset-1 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full blur opacity-40 group-hover:opacity-70 transition-opacity -z-10"></div>
+                  </div>
                   <div>
-                    <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                    <p className="text-sm text-gray-600">{testimonial.role}</p>
+                    <p className="font-bold text-gray-900">{testimonial.name}</p>
+                    <p className="text-sm text-blue-600 font-medium">{testimonial.role}</p>
                   </div>
                 </div>
+                
+                {/* 3D depth layer */}
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-400/5 to-purple-400/5 rounded-3xl transform translate-z-[-5px] opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
               </Card>
             ))}
           </div>
