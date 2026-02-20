@@ -53,52 +53,80 @@ const CountdownTimer = () => {
 
   return (
     <section className="py-16 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-blue-200 rounded-full blur-3xl opacity-20 -z-10"></div>
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-200 rounded-full blur-3xl opacity-20 -z-10"></div>
+      {/* 3D Background decorative elements */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20 animate-float-3d"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-20 animate-float-3d" style={{ animationDelay: '2s' }}></div>
       
-      <div className="max-w-7xl mx-auto px-6">
-        <Card className="bg-white/80 backdrop-blur-sm border-2 border-blue-100 rounded-3xl shadow-2xl overflow-hidden">
-          <div className="p-8 sm:p-12">
-            {/* Header */}
-            <div className="text-center mb-8">
-              <div className="inline-flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
-                <AlertCircle className="w-4 h-4" />
-                Limited Time Offer
+      {/* 3D Grid pattern */}
+      <div className="absolute inset-0 opacity-5" style={{
+        backgroundImage: `linear-gradient(rgba(59, 130, 246, 0.3) 1px, transparent 1px),
+                         linear-gradient(90deg, rgba(59, 130, 246, 0.3) 1px, transparent 1px)`,
+        backgroundSize: '50px 50px',
+        transform: 'perspective(500px) rotateX(60deg)',
+        transformOrigin: 'center top'
+      }}></div>
+      
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="perspective-container">
+          <Card className="glass-effect border-2 border-white/30 rounded-3xl shadow-3d overflow-hidden backdrop-blur-xl transform transition-all duration-700 hover:scale-[1.02]" style={{ transformStyle: 'preserve-3d' }}>
+            <div className="p-8 sm:p-12 bg-gradient-to-br from-white/90 to-white/70">
+              {/* Header */}
+              <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red-500 to-red-600 text-white px-5 py-2 rounded-full text-sm font-semibold mb-4 shadow-lg transform transition-all hover:scale-105 btn-3d">
+                  <AlertCircle className="w-4 h-4" />
+                  Limited Time Offer
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 mb-3 text-3d">
+                  Enrollment Closes In
+                </h2>
+                <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+                  Join 15,000+ students and kickstart your AI/ML career. Early bird discount ends soon!
+                </p>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
-                Enrollment Closes In
-              </h2>
-              <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                Join 15,000+ students and kickstart your AI/ML career. Early bird discount ends soon!
-              </p>
-            </div>
 
-            {/* Countdown */}
-            <div className="flex justify-center items-center gap-3 sm:gap-6 mb-8">
-              <TimeUnit value={timeLeft.days} label="Days" />
-              <span className="text-3xl font-bold text-blue-600 -mt-8">:</span>
-              <TimeUnit value={timeLeft.hours} label="Hours" />
-              <span className="text-3xl font-bold text-blue-600 -mt-8">:</span>
-              <TimeUnit value={timeLeft.minutes} label="Minutes" />
-              <span className="text-3xl font-bold text-blue-600 -mt-8">:</span>
-              <TimeUnit value={timeLeft.seconds} label="Seconds" />
-            </div>
+              {/* Countdown with 3D effect */}
+              <div className="flex justify-center items-center gap-4 sm:gap-8 mb-10">
+                <TimeUnit value={timeLeft.days} label="Days" />
+                <span className="text-4xl font-bold bg-gradient-to-br from-blue-600 to-purple-600 bg-clip-text text-transparent -mt-8 animate-pulse">:</span>
+                <TimeUnit value={timeLeft.hours} label="Hours" />
+                <span className="text-4xl font-bold bg-gradient-to-br from-blue-600 to-purple-600 bg-clip-text text-transparent -mt-8 animate-pulse">:</span>
+                <TimeUnit value={timeLeft.minutes} label="Minutes" />
+                <span className="text-4xl font-bold bg-gradient-to-br from-blue-600 to-purple-600 bg-clip-text text-transparent -mt-8 animate-pulse">:</span>
+                <TimeUnit value={timeLeft.seconds} label="Seconds" />
+              </div>
 
-            {/* CTA */}
-            <div className="text-center space-y-4">
-              <button className="group relative inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-                <Clock className="w-5 h-5" />
-                Enroll Now & Save 20%
-                <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full blur opacity-30 group-hover:opacity-50 transition-opacity -z-10"></div>
-              </button>
-              <p className="text-sm text-gray-500">
-                🎉 Get ₹10,000 OFF • 30-Day Money-Back Guarantee
-              </p>
+              {/* CTA */}
+              <div className="text-center space-y-4">
+                <button className="group relative inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:via-blue-800 hover:to-blue-900 text-white px-10 py-5 rounded-2xl font-bold text-lg shadow-3d-hover transition-all duration-500 transform hover:scale-105 btn-3d">
+                  <Clock className="w-5 h-5" />
+                  Enroll Now & Save 20%
+                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity -z-10"></div>
+                  {/* 3D depth effect */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent rounded-2xl"></div>
+                </button>
+                <p className="text-sm text-gray-500 font-medium">
+                  🎉 Get ₹10,000 OFF • 30-Day Money-Back Guarantee
+                </p>
+              </div>
             </div>
-          </div>
-        </Card>
+            
+            {/* 3D Border shimmer effect */}
+            <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer"></div>
+            </div>
+          </Card>
+        </div>
       </div>
+      
+      <style jsx>{`
+        @keyframes shimmer {
+          0% { transform: translateX(-100%); }
+          100% { transform: translateX(100%); }
+        }
+        .animate-shimmer {
+          animation: shimmer 3s infinite;
+        }
+      `}</style>
     </section>
   );
 };
