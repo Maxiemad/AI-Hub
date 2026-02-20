@@ -78,60 +78,76 @@ const Chatbot = () => {
 
   return (
     <>
-      {/* Chatbot Toggle Button */}
+      {/* Chatbot Toggle Button with 3D effect */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-2xl transition-all duration-300 hover:scale-110 group"
+          className="fixed bottom-6 right-6 z-50 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:via-blue-800 hover:to-blue-900 text-white rounded-full p-5 shadow-3d-hover transition-all duration-500 transform hover:scale-110 btn-3d group"
           aria-label="Open chatbot"
+          style={{ transformStyle: 'preserve-3d' }}
         >
-          <MessageCircle className="w-6 h-6" />
-          <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center animate-pulse">
+          <MessageCircle className="w-7 h-7 relative z-10" />
+          <span className="absolute -top-1 -right-1 bg-gradient-to-br from-red-500 to-red-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center animate-pulse shadow-lg">
             1
           </span>
+          {/* 3D glow effect */}
+          <div className="absolute -inset-2 bg-gradient-to-br from-blue-400 to-purple-500 rounded-full blur-xl opacity-50 group-hover:opacity-70 transition-opacity -z-10"></div>
+          {/* Depth layer */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-full"></div>
         </button>
       )}
 
-      {/* Chatbot Window */}
+      {/* Chatbot Window with 3D effect */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 h-[600px] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200">
-          {/* Header */}
-          <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                <MessageCircle className="w-5 h-5" />
+        <div className="fixed bottom-6 right-6 z-50 w-96 h-[600px] glass-effect rounded-3xl shadow-3d-hover flex flex-col overflow-hidden border-2 border-white/30 backdrop-blur-xl transform transition-all duration-500 animate-slide-up">
+          {/* Header with 3D gradient */}
+          <div className="bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 text-white p-5 flex items-center justify-between relative overflow-hidden">
+            {/* Animated background pattern */}
+            <div className="absolute inset-0 opacity-10" style={{
+              backgroundImage: `radial-gradient(circle at 20% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                               radial-gradient(circle at 80% 50%, rgba(255,255,255,0.3) 0%, transparent 50%)`,
+              animation: 'pulse 3s ease-in-out infinite'
+            }}></div>
+            
+            <div className="flex items-center gap-3 relative z-10">
+              <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center shadow-lg backdrop-blur-sm transform hover:scale-110 transition-transform">
+                <MessageCircle className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-semibold text-sm">AI Course Assistant</h3>
-                <p className="text-xs text-blue-100">Always here to help</p>
+                <h3 className="font-bold text-base">AI Course Assistant</h3>
+                <p className="text-xs text-blue-100 flex items-center gap-1">
+                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                  Always here to help
+                </p>
               </div>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="hover:bg-white/20 rounded-full p-1 transition-colors"
+              className="hover:bg-white/20 rounded-full p-2 transition-all duration-300 transform hover:scale-110 hover:rotate-90 relative z-10"
               aria-label="Close chatbot"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Messages Area */}
-          <ScrollArea className="flex-1 p-4 bg-gray-50">
+          {/* Messages Area with improved styling */}
+          <ScrollArea className="flex-1 p-4 bg-gradient-to-br from-gray-50 to-blue-50/30">
             <div className="space-y-4">
               {messages.map((message, index) => (
                 <div
                   key={index}
-                  className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                  className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'} perspective-container`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-2.5 ${
+                    className={`max-w-[80%] rounded-2xl px-5 py-3 shadow-lg transform transition-all duration-300 hover:scale-[1.02] ${
                       message.role === 'user'
-                        ? 'bg-blue-600 text-white rounded-br-sm'
-                        : 'bg-white text-gray-800 rounded-bl-sm border border-gray-200'
+                        ? 'bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-br-sm'
+                        : 'glass-effect text-gray-800 rounded-bl-sm border-2 border-white/50 backdrop-blur-xl'
                     }`}
+                    style={{ transformStyle: 'preserve-3d' }}
                   >
-                    <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
-                    <p className={`text-xs mt-1 ${message.role === 'user' ? 'text-blue-100' : 'text-gray-400'}`}>
+                    <p className="text-sm leading-relaxed whitespace-pre-wrap font-medium">{message.content}</p>
+                    <p className={`text-xs mt-1.5 ${message.role === 'user' ? 'text-blue-100' : 'text-gray-500'}`}>
                       {message.timestamp.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
                     </p>
                   </div>
@@ -140,11 +156,11 @@ const Chatbot = () => {
 
               {isTyping && (
                 <div className="flex justify-start">
-                  <div className="bg-white rounded-2xl rounded-bl-sm px-4 py-3 border border-gray-200">
-                    <div className="flex gap-1">
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
-                      <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                  <div className="glass-effect rounded-2xl rounded-bl-sm px-5 py-4 border-2 border-white/50 backdrop-blur-xl shadow-lg">
+                    <div className="flex gap-1.5">
+                      <span className="w-2.5 h-2.5 bg-blue-500 rounded-full animate-bounce shadow-md" style={{ animationDelay: '0ms' }}></span>
+                      <span className="w-2.5 h-2.5 bg-blue-500 rounded-full animate-bounce shadow-md" style={{ animationDelay: '150ms' }}></span>
+                      <span className="w-2.5 h-2.5 bg-blue-500 rounded-full animate-bounce shadow-md" style={{ animationDelay: '300ms' }}></span>
                     </div>
                   </div>
                 </div>
@@ -153,8 +169,8 @@ const Chatbot = () => {
             </div>
           </ScrollArea>
 
-          {/* Quick Suggestions */}
-          <div className="px-4 py-2 bg-white border-t border-gray-200">
+          {/* Quick Suggestions with 3D effect */}
+          <div className="px-4 py-3 bg-white/80 backdrop-blur-sm border-t border-gray-200/50">
             <div className="flex gap-2 overflow-x-auto pb-2">
               {['Syllabus', 'Fees', 'Career', 'Certificate'].map((suggestion) => (
                 <button
@@ -163,7 +179,7 @@ const Chatbot = () => {
                     setInputMessage(suggestion);
                     setTimeout(() => handleSendMessage(), 100);
                   }}
-                  className="px-3 py-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs rounded-full whitespace-nowrap transition-colors"
+                  className="px-4 py-2 bg-gradient-to-br from-blue-50 to-purple-50 hover:from-blue-100 hover:to-purple-100 text-blue-700 text-xs font-bold rounded-full whitespace-nowrap transition-all duration-300 transform hover:scale-105 shadow-md border border-blue-200"
                 >
                   {suggestion}
                 </button>
@@ -171,32 +187,48 @@ const Chatbot = () => {
             </div>
           </div>
 
-          {/* Input Area */}
-          <div className="p-4 bg-white border-t border-gray-200">
-            <div className="flex gap-2">
+          {/* Input Area with 3D styling */}
+          <div className="p-4 bg-white/90 backdrop-blur-sm border-t border-gray-200/50">
+            <div className="flex gap-3">
               <Input
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Ask about syllabus, fees, career..."
-                className="flex-1 rounded-full border-gray-300 focus:border-blue-500 focus:ring-blue-500"
+                className="flex-1 rounded-2xl border-2 border-blue-200 focus:border-blue-500 focus:ring-blue-500 shadow-md px-4 py-3 font-medium"
                 disabled={isTyping}
               />
               <Button
                 onClick={handleSendMessage}
                 disabled={!inputMessage.trim() || isTyping}
-                className="rounded-full bg-blue-600 hover:bg-blue-700 px-4"
+                className="rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 px-5 shadow-3d-hover transition-all duration-300 transform hover:scale-110 btn-3d"
               >
                 {isTyping ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (
-                  <Send className="w-4 h-4" />
+                  <Send className="w-5 h-5" />
                 )}
               </Button>
             </div>
           </div>
         </div>
       )}
+      
+      <style jsx>{`
+        @keyframes slide-up {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-slide-up {
+          animation: slide-up 0.5s ease-out;
+        }
+      `}</style>
     </>
   );
 };
