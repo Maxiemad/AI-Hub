@@ -1,0 +1,262 @@
+import React from 'react';
+import { Sparkles, TrendingUp, Users, Award, Video, Code2, FolderOpen, Briefcase, CheckCircle, Star, ArrowRight } from 'lucide-react';
+import Header from '../components/Header';
+import Footer from '../components/Footer';
+import CourseModules from '../components/CourseModules';
+import CountdownTimer from '../components/CountdownTimer';
+import FAQ from '../components/FAQ';
+import Chatbot from '../components/Chatbot';
+import { courseFeatures, stats, testimonials } from '../utils/mock';
+import { Card } from '../components/ui/card';
+
+const Home = () => {
+  const iconMap = {
+    video: Video,
+    'code-2': Code2,
+    'folder-open': FolderOpen,
+    users: Users,
+    award: Award,
+    briefcase: Briefcase,
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Header />
+      
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 relative overflow-hidden">
+        {/* Background decorative elements */}
+        <div className="absolute top-20 right-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-20"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-200 rounded-full blur-3xl opacity-20"></div>
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Content */}
+            <div className="space-y-8">
+              <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-medium">
+                <Sparkles className="w-4 h-4" />
+                #1 AI & Machine Learning Course
+              </div>
+              
+              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
+                Master AI & ML
+                <span className="block bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                  Launch Your Tech Career
+                </span>
+              </h1>
+              
+              <p className="text-xl text-gray-600 leading-relaxed max-w-xl">
+                Transform from beginner to AI professional in 6 months. Build real-world projects, 
+                earn industry certification, and join 15,000+ successful graduates.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                <button className="group relative inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                  Start Learning Today
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full blur opacity-30 group-hover:opacity-50 transition-opacity -z-10"></div>
+                </button>
+                <button className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-full font-semibold text-lg border-2 border-gray-200 hover:border-blue-300 transition-all duration-300">
+                  Watch Demo
+                  <Video className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Stats */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8">
+                {stats.map((stat, index) => (
+                  <div key={index} className="text-center sm:text-left">
+                    <div className="text-3xl font-bold text-blue-600 mb-1">{stat.value}</div>
+                    <div className="text-sm text-gray-600">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Visual Element */}
+            <div className="relative">
+              <div className="relative z-10">
+                <img
+                  src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&h=600&fit=crop"
+                  alt="AI Learning"
+                  className="rounded-3xl shadow-2xl w-full object-cover"
+                />
+                {/* Floating Cards */}
+                <div className="absolute -top-6 -left-6 bg-white rounded-2xl shadow-xl p-4 animate-float">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                      <TrendingUp className="w-6 h-6 text-blue-600" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Career Growth</p>
+                      <p className="text-xl font-bold text-gray-900">150%+</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-4 animate-float" style={{ animationDelay: '1s' }}>
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                      <Users className="w-6 h-6 text-purple-600" />
+                    </div>
+                    <div>
+                      <p className="text-sm text-gray-600">Active Learners</p>
+                      <p className="text-xl font-bold text-gray-900">15K+</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {/* Background glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-400 rounded-3xl blur-2xl opacity-20 -z-10"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Course Modules Section */}
+      <div id="modules">
+        <CourseModules />
+      </div>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="inline-block bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
+              Why Choose Us
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+              Everything You Need to Succeed
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Comprehensive learning experience with tools, support, and resources for your AI journey
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {courseFeatures.map((feature, index) => {
+              const IconComponent = iconMap[feature.icon] || Video;
+              return (
+                <Card
+                  key={index}
+                  className="group p-8 bg-white hover:bg-gradient-to-br hover:from-blue-50 hover:to-purple-50 border-2 border-gray-100 hover:border-blue-200 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                >
+                  <div className="w-14 h-14 bg-blue-100 group-hover:bg-blue-600 rounded-2xl flex items-center justify-center mb-5 transition-colors">
+                    <IconComponent className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors" />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                    {feature.title}
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed">
+                    {feature.description}
+                  </p>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section id="testimonials" className="py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16">
+            <div className="inline-block bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
+              Success Stories
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+              Hear From Our Graduates
+            </h2>
+            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+              Real stories from students who transformed their careers with our course
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {testimonials.map((testimonial) => (
+              <Card
+                key={testimonial.id}
+                className="p-8 bg-white border-2 border-gray-100 hover:border-blue-200 rounded-2xl transition-all duration-300 hover:shadow-xl"
+              >
+                {/* Rating */}
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+
+                {/* Testimonial Text */}
+                <p className="text-gray-700 leading-relaxed mb-6 italic">
+                  "{testimonial.text}"
+                </p>
+
+                {/* Author */}
+                <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
+                  <img
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    className="w-12 h-12 rounded-full object-cover"
+                  />
+                  <div>
+                    <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                    <p className="text-sm text-gray-600">{testimonial.role}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Enrollment Countdown Section */}
+      <div id="enrollment">
+        <CountdownTimer />
+      </div>
+
+      {/* FAQ Section */}
+      <div id="faq">
+        <FAQ />
+      </div>
+
+      {/* Final CTA Section */}
+      <section className="py-20 bg-gradient-to-br from-blue-600 to-blue-800 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-white/10"></div>
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+          <h2 className="text-4xl sm:text-5xl font-bold mb-6">
+            Ready to Start Your AI Journey?
+          </h2>
+          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+            Join 15,000+ students building successful careers in AI & Machine Learning. 
+            30-day money-back guarantee.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button className="group relative inline-flex items-center gap-2 bg-white hover:bg-gray-100 text-blue-600 px-8 py-4 rounded-full font-semibold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+              Enroll Now - Save 20%
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <button className="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white px-8 py-4 rounded-full font-semibold text-lg border-2 border-blue-500 transition-all duration-300">
+              <CheckCircle className="w-5 h-5" />
+              View Syllabus
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+      <Chatbot />
+
+      {/* Custom CSS for animations */}
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-20px); }
+        }
+        .animate-float {
+          animation: float 3s ease-in-out infinite;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default Home;
