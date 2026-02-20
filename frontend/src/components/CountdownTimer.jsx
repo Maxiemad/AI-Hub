@@ -33,16 +33,21 @@ const CountdownTimer = () => {
   }, []);
 
   const TimeUnit = ({ value, label }) => (
-    <div className="flex flex-col items-center">
-      <div className="relative">
-        <div className="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-xl shadow-lg flex items-center justify-center border-2 border-blue-100">
-          <span className="text-3xl sm:text-4xl font-bold bg-gradient-to-br from-blue-600 to-blue-800 bg-clip-text text-transparent">
+    <div className="flex flex-col items-center perspective-container">
+      <div className="relative group">
+        <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-white to-blue-50 rounded-2xl shadow-3d flex items-center justify-center border border-blue-200 transform transition-all duration-500 group-hover:scale-110 group-hover:rotate-y-12" style={{ transformStyle: 'preserve-3d' }}>
+          <span className="text-3xl sm:text-4xl font-bold bg-gradient-to-br from-blue-600 via-blue-700 to-blue-900 bg-clip-text text-transparent text-3d">
             {String(value).padStart(2, '0')}
           </span>
+          {/* 3D Depth layer */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl transform translate-z-[-10px] blur-sm"></div>
         </div>
-        <div className="absolute -inset-0.5 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl blur opacity-20 -z-10"></div>
+        {/* Enhanced glow effect */}
+        <div className="absolute -inset-1 bg-gradient-to-br from-blue-400 via-blue-500 to-purple-500 rounded-2xl blur-xl opacity-30 group-hover:opacity-50 transition-opacity -z-10 animate-pulse"></div>
+        {/* Additional depth layer */}
+        <div className="absolute -inset-2 bg-gradient-to-br from-blue-300 to-purple-300 rounded-2xl blur-2xl opacity-10 -z-20"></div>
       </div>
-      <span className="mt-2 text-sm font-medium text-gray-600 uppercase tracking-wider">{label}</span>
+      <span className="mt-3 text-sm font-semibold text-gray-700 uppercase tracking-wider">{label}</span>
     </div>
   );
 
