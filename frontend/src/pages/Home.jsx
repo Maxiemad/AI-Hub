@@ -133,13 +133,20 @@ const Home = () => {
       </div>
 
       {/* Features Section */}
-      <section id="features" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+      <section id="features" className="py-20 bg-white relative overflow-hidden">
+        {/* 3D Grid background */}
+        <div className="absolute inset-0 opacity-5" style={{
+          backgroundImage: `linear-gradient(rgba(59, 130, 246, 0.2) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(59, 130, 246, 0.2) 1px, transparent 1px)`,
+          backgroundSize: '40px 40px'
+        }}></div>
+        
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
-            <div className="inline-block bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <div className="inline-block bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 px-5 py-2 rounded-full text-sm font-bold mb-4 shadow-lg border border-blue-200">
               Why Choose Us
             </div>
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 text-3d">
               Everything You Need to Succeed
             </h2>
             <p className="text-gray-600 text-lg max-w-2xl mx-auto">
@@ -147,28 +154,55 @@ const Home = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-container">
             {courseFeatures.map((feature, index) => {
               const IconComponent = iconMap[feature.icon] || Video;
               return (
                 <Card
                   key={index}
-                  className="group p-8 bg-white hover:bg-gradient-to-br hover:from-blue-50 hover:to-purple-50 border-2 border-gray-100 hover:border-blue-200 rounded-2xl transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+                  className="group p-8 glass-effect hover:bg-gradient-to-br hover:from-blue-50/80 hover:to-purple-50/80 border-2 border-white/50 hover:border-blue-200 rounded-3xl transition-all duration-500 shadow-3d hover:shadow-3d-hover transform hover:scale-105 tilt-3d backdrop-blur-xl"
+                  style={{ transformStyle: 'preserve-3d' }}
                 >
-                  <div className="w-14 h-14 bg-blue-100 group-hover:bg-blue-600 rounded-2xl flex items-center justify-center mb-5 transition-colors">
-                    <IconComponent className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors" />
+                  {/* 3D Icon container */}
+                  <div className="relative perspective-container mb-6">
+                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 group-hover:from-blue-600 group-hover:to-purple-600 rounded-2xl flex items-center justify-center shadow-3d transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-12" style={{ transformStyle: 'preserve-3d' }}>
+                      <IconComponent className="w-8 h-8 text-white relative z-10" />
+                      {/* 3D depth layer */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl opacity-50 blur-sm transform translate-z-[-6px]"></div>
+                    </div>
+                    {/* Glow effect */}
+                    <div className="absolute -inset-1 bg-gradient-to-br from-blue-400 to-purple-500 rounded-2xl blur-xl opacity-40 group-hover:opacity-70 transition-opacity -z-10"></div>
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
+                  
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-700 transition-colors">
                     {feature.title}
                   </h3>
                   <p className="text-gray-600 leading-relaxed">
                     {feature.description}
                   </p>
+                  
+                  {/* 3D depth indicator */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-400/5 to-purple-400/5 rounded-3xl transform translate-z-[-5px] opacity-0 group-hover:opacity-100 transition-opacity -z-10"></div>
+                  
+                  {/* Shimmer effect on hover */}
+                  <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 group-hover:animate-shimmer"></div>
+                  </div>
                 </Card>
               );
             })}
           </div>
         </div>
+        
+        <style jsx>{`
+          @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+          }
+          .animate-shimmer {
+            animation: shimmer 2s ease-in-out;
+          }
+        `}</style>
       </section>
 
       {/* Testimonials Section */}
