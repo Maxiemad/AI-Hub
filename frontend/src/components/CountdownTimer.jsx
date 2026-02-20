@@ -1,0 +1,101 @@
+import React, { useState, useEffect } from 'react';
+import { Clock, AlertCircle } from 'lucide-react';
+import { Card } from './ui/card';
+
+const CountdownTimer = () => {
+  const calculateTimeLeft = () => {
+    // Set target date to 30 days from now
+    const targetDate = new Date();
+    targetDate.setDate(targetDate.getDate() + 30);
+    
+    const difference = targetDate - new Date();
+    
+    if (difference > 0) {
+      return {
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((difference / 1000 / 60) % 60),
+        seconds: Math.floor((difference / 1000) % 60)
+      };
+    }
+    
+    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  };
+
+  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(calculateTimeLeft());
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const TimeUnit = ({ value, label }) => (
+    <div className="flex flex-col items-center">
+      <div className="relative">
+        <div className="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-xl shadow-lg flex items-center justify-center border-2 border-blue-100">
+          <span className="text-3xl sm:text-4xl font-bold bg-gradient-to-br from-blue-600 to-blue-800 bg-clip-text text-transparent">
+            {String(value).padStart(2, '0')}
+          </span>
+        </div>
+        <div className="absolute -inset-0.5 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl blur opacity-20 -z-10"></div>
+      </div>
+      <span className="mt-2 text-sm font-medium text-gray-600 uppercase tracking-wider">{label}</span>
+    </div>
+  );
+
+  return (
+    <section className="py-16 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-blue-200 rounded-full blur-3xl opacity-20 -z-10"></div>
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-200 rounded-full blur-3xl opacity-20 -z-10"></div>
+      
+      <div className="max-w-7xl mx-auto px-6">
+        <Card className="bg-white/80 backdrop-blur-sm border-2 border-blue-100 rounded-3xl shadow-2xl overflow-hidden">
+          <div className="p-8 sm:p-12">
+            {/* Header */}
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                <AlertCircle className="w-4 h-4" />
+                Limited Time Offer
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
+                Enrollment Closes In
+              </h2>
+              <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+                Join 15,000+ students and kickstart your AI/ML career. Early bird discount ends soon!
+              </p>
+            </div>
+
+            {/* Countdown */}
+            <div className="flex justify-center items-center gap-3 sm:gap-6 mb-8">
+              <TimeUnit value={timeLeft.days} label="Days" />
+              <span className="text-3xl font-bold text-blue-600 -mt-8">:</span>
+              <TimeUnit value={timeLeft.hours} label="Hours" />
+              <span className="text-3xl font-bold text-blue-600 -mt-8">:</span>
+              <TimeUnit value={timeLeft.minutes} label="Minutes" />
+              <span className="text-3xl font-bold text-blue-600 -mt-8">:</span>
+              <TimeUnit value={timeLeft.seconds} label="Seconds" />
+            </div>
+
+            {/* CTA */}
+            <div className="text-center space-y-4">
+              <button className="group relative inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                <Clock className="w-5 h-5" />
+                Enroll Now & Save 20%
+                <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full blur opacity-30 group-hover:opacity-50 transition-opacity -z-10"></div>
+              </button>
+              <p className="text-sm text-gray-500">
+                🎉 Get ₹10,000 OFF • 30-Day Money-Back Guarantee
+              </p>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </section>
+  );
+};
+
+export default CountdownTimer;
