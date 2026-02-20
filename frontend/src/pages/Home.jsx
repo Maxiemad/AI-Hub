@@ -24,23 +24,32 @@ const Home = () => {
       <Header />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 relative overflow-hidden">
-        {/* Background decorative elements */}
-        <div className="absolute top-20 right-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-20"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-200 rounded-full blur-3xl opacity-20"></div>
+      <section className="pt-32 pb-20 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 relative overflow-hidden perspective-container">
+        {/* 3D Background decorative elements */}
+        <div className="absolute top-20 right-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-30 animate-float-3d"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-300 rounded-full blur-3xl opacity-30 animate-float-3d" style={{ animationDelay: '2s' }}></div>
+        
+        {/* 3D Grid background */}
+        <div className="absolute inset-0 opacity-5" style={{
+          backgroundImage: `linear-gradient(rgba(59, 130, 246, 0.3) 2px, transparent 2px),
+                           linear-gradient(90deg, rgba(59, 130, 246, 0.3) 2px, transparent 2px)`,
+          backgroundSize: '80px 80px',
+          transform: 'perspective(1000px) rotateX(60deg)',
+          transformOrigin: 'center top'
+        }}></div>
         
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left: Content */}
             <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-medium">
-                <Sparkles className="w-4 h-4" />
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-50 to-purple-50 text-blue-600 px-5 py-2.5 rounded-full text-sm font-bold shadow-lg border border-blue-200 transform hover:scale-105 transition-transform">
+                <Sparkles className="w-4 h-4 animate-pulse" />
                 #1 AI & Machine Learning Course
               </div>
               
               <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight">
                 Master AI & ML
-                <span className="block bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+                <span className="block bg-gradient-to-r from-blue-600 via-blue-700 to-blue-900 bg-clip-text text-transparent text-3d">
                   Launch Your Tech Career
                 </span>
               </h1>
@@ -50,64 +59,69 @@ const Home = () => {
                 earn industry certification, and join 15,000+ successful graduates.
               </p>
 
-              {/* CTA Buttons */}
+              {/* CTA Buttons with 3D effect */}
               <div className="flex flex-col sm:flex-row gap-4">
-                <button className="group relative inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                <button className="group relative inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-800 hover:from-blue-700 hover:via-blue-800 hover:to-blue-900 text-white px-10 py-5 rounded-2xl font-bold text-lg shadow-3d-hover transition-all duration-500 transform hover:scale-105 btn-3d">
                   Start Learning Today
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-full blur opacity-30 group-hover:opacity-50 transition-opacity -z-10"></div>
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                  <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity -z-10"></div>
+                  {/* 3D depth layer */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent rounded-2xl"></div>
                 </button>
-                <button className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-gray-900 px-8 py-4 rounded-full font-semibold text-lg border-2 border-gray-200 hover:border-blue-300 transition-all duration-300">
+                <button className="inline-flex items-center gap-2 glass-effect hover:bg-white/50 text-gray-900 px-10 py-5 rounded-2xl font-bold text-lg border-2 border-white/50 hover:border-blue-300 shadow-lg hover:shadow-3d transition-all duration-500 transform hover:scale-105">
                   Watch Demo
                   <Video className="w-5 h-5" />
                 </button>
               </div>
 
-              {/* Stats */}
+              {/* Stats with 3D cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8">
                 {stats.map((stat, index) => (
-                  <div key={index} className="text-center sm:text-left">
-                    <div className="text-3xl font-bold text-blue-600 mb-1">{stat.value}</div>
-                    <div className="text-sm text-gray-600">{stat.label}</div>
+                  <div key={index} className="text-center sm:text-left group perspective-container">
+                    <div className="bg-gradient-to-br from-white to-blue-50 p-4 rounded-2xl shadow-lg border border-blue-100 transform transition-all duration-500 group-hover:scale-110 tilt-3d">
+                      <div className="text-3xl font-bold bg-gradient-to-br from-blue-600 to-blue-800 bg-clip-text text-transparent mb-1">{stat.value}</div>
+                      <div className="text-xs text-gray-600 font-medium">{stat.label}</div>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right: Visual Element */}
-            <div className="relative">
-              <div className="relative z-10">
+            {/* Right: Visual Element with 3D effect */}
+            <div className="relative perspective-container">
+              <div className="relative z-10 transform transition-all duration-700 hover:scale-105 tilt-3d" style={{ transformStyle: 'preserve-3d' }}>
                 <img
                   src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&h=600&fit=crop"
                   alt="AI Learning"
-                  className="rounded-3xl shadow-2xl w-full object-cover"
+                  className="rounded-3xl shadow-3d w-full object-cover border-4 border-white/50"
                 />
-                {/* Floating Cards */}
-                <div className="absolute -top-6 -left-6 bg-white rounded-2xl shadow-xl p-4 animate-float">
+                {/* 3D Floating Cards */}
+                <div className="absolute -top-6 -left-6 glass-effect rounded-2xl shadow-3d p-5 animate-float-3d border border-white/30 backdrop-blur-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                      <TrendingUp className="w-6 h-6 text-blue-600" />
+                    <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform">
+                      <TrendingUp className="w-7 h-7 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600">Career Growth</p>
-                      <p className="text-xl font-bold text-gray-900">150%+</p>
+                      <p className="text-sm text-gray-600 font-medium">Career Growth</p>
+                      <p className="text-2xl font-bold text-gray-900">150%+</p>
                     </div>
                   </div>
                 </div>
-                <div className="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-4 animate-float" style={{ animationDelay: '1s' }}>
+                <div className="absolute -bottom-6 -right-6 glass-effect rounded-2xl shadow-3d p-5 animate-float-3d border border-white/30 backdrop-blur-xl" style={{ animationDelay: '1s' }}>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                      <Users className="w-6 h-6 text-purple-600" />
+                    <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform">
+                      <Users className="w-7 h-7 text-white" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600">Active Learners</p>
-                      <p className="text-xl font-bold text-gray-900">15K+</p>
+                      <p className="text-sm text-gray-600 font-medium">Active Learners</p>
+                      <p className="text-2xl font-bold text-gray-900">15K+</p>
                     </div>
                   </div>
                 </div>
               </div>
-              {/* Background glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-purple-400 rounded-3xl blur-2xl opacity-20 -z-10"></div>
+              {/* Enhanced 3D background glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-purple-400 to-blue-500 rounded-3xl blur-3xl opacity-30 -z-10 animate-pulse"></div>
+              <div className="absolute -inset-4 bg-gradient-to-br from-blue-300 to-purple-300 rounded-3xl blur-3xl opacity-10 -z-20"></div>
             </div>
           </div>
         </div>
